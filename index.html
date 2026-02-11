@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Conversation</title>
+
+<style>
+body{
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box{
+    background: #ffffff;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+#text{
+    font-size: 26px;
+    margin-bottom: 28px;
+    color: #333;
+}
+
+button{
+    background: #6c63ff;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    margin: 7px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #554fd8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div id="text">AslamOalaikum</div>
+    <div id="options">
+        <button onclick="step1()">Walaikum Salam</button>
+    </div>
+</div>
+
+<script>
+function step1(){
+    setText("How are you doing?");
+    setOptions(`
+        <button onclick="great()">I am doing great</button>
+        <button onclick="alright()">Mmm alright</button>
+    `);
+}
+
+function great(){
+    setText("Good to know 🌸");
+    weather();
+}
+
+function alright(){
+    setText("Okay");
+    weather();
+}
+
+function weather(){
+    setTimeout(()=>{
+        setText("How is the weather there");
+        setOptions(`
+            <button onclick="life()">Ok</button>
+            <button onclick="life()">Ok</button>
+        `);
+    },600);
+}
+
+function life(){
+    setText("How is your life going");
+    setOptions(`
+        <button onclick="lifeReply()">Same routine</button>
+        <button onclick="lifeReply()">It's going good</button>
+    `);
+}
+
+function lifeReply(){
+    setText("That's completely right");
+    ramadan();
+}
+
+function ramadan(){
+    setTimeout(()=>{
+        setText("Ramadan is coming, so how are you feeling?");
+        setOptions(`
+            <button onclick="blessed()">Good</button>
+            <button onclick="blessed()">Blessed</button>
+        `);
+    },600);
+}
+
+function blessed(){
+    setText("I consider myself very blessed. Allah always gives me more than i Expect 🌸");
+    setOptions(`
+        <button onclick="eat()">MashAllah</button>
+        <button onclick="eat()">No doubt</button>
+    `);
+}
+
+function eat(){
+    setText("have you eaten");
+    setOptions(`
+        <button onclick="yes()">Yes</button>
+        <button onclick="no()">No</button>
+    `);
+}
+
+function yes(){
+    setText("good 🌸");
+    end();
+}
+
+function no(){
+    setText("kiu");
+    end();
+}
+
+function end(){
+    setTimeout(()=>{
+        setText("okay Khuda Hafiz");
+        setOptions("");
+    },600);
+}
+
+function setText(t){
+    document.getElementById("text").innerText = t;
+}
+
+function setOptions(o){
+    document.getElementById("options").innerHTML = o;
+}
+</script>
+
+</body>
+</html>
